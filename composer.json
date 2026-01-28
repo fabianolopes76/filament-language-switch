@@ -1,0 +1,86 @@
+{
+    "name": "fabianolopes76/filament-language-switch",
+    "description": "Zero config Language Switch (Changer/Localizer) plugin for FilamentPHP admin - Filament 5 compatible fork",
+    "keywords": [
+        "laravel",
+        "filament-plugin",
+        "filament-language-switch",
+        "filament-language-changer",
+        "filament-locale-changer",
+        "filament-localizer",
+        "filamentphp",
+        "filamentadmin",
+        "filamentpanels",
+        "filament5"
+    ],
+    "homepage": "https://github.com/fabianolopes76/filament-language-switch",
+    "support": {
+        "issues": "https://github.com/fabianolopes76/filament-language-switch/issues",
+        "source": "https://github.com/fabianolopes76/filament-language-switch"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Bezhan Salleh",
+            "email": "bezhan_salleh@yahoo.com",
+            "role": "Original Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^5.0",
+        "illuminate/support": "^11.28|^12.0",
+        "livewire/livewire": "^4.0",
+        "spatie/laravel-package-tools": "^1.9"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.0",
+        "nunomaduro/collision": "^8.0",
+        "orchestra/testbench": "^9.0|^10.0",
+        "pestphp/pest": "^2.0|^3.0",
+        "pestphp/pest-plugin-laravel": "^2.0|^3.0",
+        "pestphp/pest-plugin-livewire": "^2.0|^3.0",
+        "pestphp/pest-plugin-type-coverage": "^2.0|^3.5",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^1.0|^2.1",
+        "phpstan/phpstan-deprecation-rules": "^1.0|^2.0",
+        "phpstan/phpstan-phpunit": "^1.0|^2.0",
+        "phpunit/phpunit": "^10.1|^11.0",
+        "rector/rector": "^2.1",
+        "spatie/laravel-ray": "^1.40"
+    },
+    "autoload": {
+        "psr-4": {
+            "BezhanSalleh\\FilamentLanguageSwitch\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BezhanSalleh\\FilamentLanguageSwitch\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": "@php ./vendor/bin/testbench package:discover --ansi",
+        "analyse": "vendor/bin/phpstan analyse",
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BezhanSalleh\\FilamentLanguageSwitch\\FilamentLanguageSwitchServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
